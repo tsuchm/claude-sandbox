@@ -6,10 +6,12 @@ services:
       args:
         HOST_UID: ${HOST_UID:-1000}
         HOST_GID: ${HOST_GID:-1000}
+    environment:
+      NOTIFY_SLACK_USER_ID: ${NOTIFY_SLACK_USER_ID:-}
     container_name: claude-sandbox
     volumes:
       - claude-home:/home/ubuntu
-      - ./claude-instructions.md:/home/ubuntu/CLAUDE.md:ro
+      - ./claude-instructions.md:/home/ubuntu/.claude/CLAUDE.md:ro
       - ./claude-settings.json:/home/ubuntu/settings.json:ro
       - ./workspace:/workspace
     working_dir: /workspace

@@ -14,6 +14,7 @@ RUN apt update \
 	git \
 	jq \
 	less \
+	libicu-dev \
 	lv \
 	mmdebstrap \
 	nodejs \
@@ -23,6 +24,7 @@ RUN apt update \
 	procps \
 	proot \
 	python3 \
+	python3-dev \
 	python3-pip \
 	python3-venv \
 	ripgrep \

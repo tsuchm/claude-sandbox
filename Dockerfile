@@ -5,11 +5,13 @@ RUN apt update \
     && apt dist-upgrade -y \
     && apt install -y --no-install-recommends \
 	bash \
+	bsdextrautils \
 	build-essential \
 	ca-certificates \
 	curl \
 	debian-archive-keyring \
 	file \
+	fontconfig \
 	fonts-noto-cjk \
 	git \
 	jq \
@@ -20,6 +22,7 @@ RUN apt update \
 	nodejs \
 	npm \
 	openssh-client \
+	poppler-data \
 	poppler-utils \
 	procps \
 	proot \
@@ -36,6 +39,27 @@ RUN apt update \
 	vim \
 	wget \
 	xz-utils \
+# 以下は playwright などのヘッドレス Chromium が必要とする共有ライブラリ(ブラウザ本体は含まない)
+	libasound2t64 \
+	libatk-bridge2.0-0t64 \
+	libatk1.0-0t64 \
+	libatspi2.0-0t64 \
+	libcairo2 \
+	libcups2t64 \
+	libdbus-1-3 \
+	libgbm1 \
+	libglib2.0-0t64 \
+	libnspr4 \
+	libnss3 \
+	libpango-1.0-0 \
+	libx11-6 \
+	libxcb1 \
+	libxcomposite1 \
+	libxdamage1 \
+	libxext6 \
+	libxfixes3 \
+	libxkbcommon0 \
+	libxrandr2 \
     && apt clean \
     && rm -rf /var/lib/apt/lists/*
 
